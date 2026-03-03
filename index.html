@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Carpa de Jesús</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Visual.css">
+</head>
+<body>
+
+  <audio id="musica-fondo" loop>
+    <source src="Instrumental.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 🎬 VIDEO INTRO -->
+  <div id="intro-video-wrap">
+    <video id="intro-video" playsinline webkit-playsinline src="Intro.mp4"></video>
+
+    <!-- Tap en pantalla muestra controles -->
+    <div id="intro-tap" onclick="mostrarControles()"></div>
+
+    <!-- Botón play grande al centro (cuando está pausado) -->
+    <div id="intro-play-center" onclick="">▶</div>
+
+    <!-- Botón inicial para móviles que bloquean autoplay -->
+    <button id="intro-play-inicial">▶  Reproducir</button>
+
+    <!-- Controles: pausa + saltar (aparecen al tocar) -->
+    <div id="intro-controles">
+      <button id="btn-pausa" onclick="togglePausa()">⏸</button>
+      <button id="btn-saltar" onclick="terminarIntro()">Saltar intro ›</button>
+    </div>
+  </div>
+
+  <!-- ⏳ PANTALLA DE CARGA -->
+  <div id="loader">
+    <!-- ✅ Imagen circular — cambia "La_Carpa.jpeg" por tu imagen -->
+    <div class="loader-img-wrap">
+      <img src="La_Carpa.jpeg" alt="La Carpa de Jesús">
+    </div>
+    <h2 class="loader-titulo">La Carpa de Jesús</h2>
+    <p class="loader-subtitulo">Cargando tu espacio de fe...</p>
+    <div class="loader-barra-wrap">
+      <div class="loader-barra">
+        <span class="loader-paloma">🕊️</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🌸 PANTALLA DE BIENVENIDA -->
+  <section id="bienvenida" class="hidden">
+    <div class="bienvenida-cruz-bg">✝</div>
+    <div class="bienvenida-contenido">
+      <div class="bienvenida-icon">✝</div>
+      <h1 class="bienvenida-titulo">La Carpa de Jesús</h1>
+      <p class="bienvenida-sub">✦ Espacio de Fe y Esperanza ✦</p>
+      <div class="bienvenida-linea"></div>
+      <p class="bienvenida-versiculo">
+        "El Señor es mi pastor; nada me faltará."
+        <em>Salmo 23</em>
+      </p>
+      <div class="bienvenida-btns">
+        <button class="btn-entrar" onclick="entrar()">Entrar al Santuario</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       🏠 PANTALLA PRINCIPAL — Solo 3 botones
+  ============================================================ -->
+  <main id="principal" class="hidden">
+
+    <header class="header">
+      <div class="header-izq">
+      <div class="header-cruz header-cruz-btn" onclick="abrirImagen('fondo.jpg')" title="Ver imagen">
+        <img src="fondo.jpg" alt="La Carpa">
+      </div>
+        <div class="header-texto">
+          <h2>La Carpa de Jesús</h2>
+          <span>Fe · Esperanza · Amor</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="versiculo-banner">
+      <p>"La Carpa De Jesús Tiene Poder."</p>
+      <span>Santa Cruz De La Sierra - Bolivia</span>
+    </div>
+
+    <!-- Sección con imagen de fondo -->
+    <div class="menu-bg-wrap">
+      <div class="menu-principal">
+      <h3 class="menu-bienvenida">¿Qué deseas hacer hoy?</h3>
+      <p class="menu-sub">Elige una sección</p>
+      <div class="linea-deco" style="margin: 16px auto 40px;"></div>
+
+      <div class="menu-botones">
+
+        <!-- BOTÓN ORACIONES -->
+        <button class="menu-btn menu-btn-oraciones" onclick="mostrarSeccion('oraciones')">
+          <div class="menu-btn-icono">🙏</div>
+          <div class="menu-btn-texto">
+            <span class="menu-btn-titulo">Oraciones</span>
+            <span class="menu-btn-desc">5 categorías de oración</span>
+          </div>
+          <span class="menu-btn-flecha">→</span>
+        </button>
+
+        <!-- BOTÓN FOTOS -->
+        <button class="menu-btn menu-btn-fotos" onclick="mostrarSeccion('fotos')">
+          <div class="menu-btn-icono">📸</div>
+          <div class="menu-btn-texto">
+            <span class="menu-btn-titulo">Fotos de La Carpa</span>
+            <span class="menu-btn-desc">Momentos de fe y comunidad</span>
+          </div>
+          <span class="menu-btn-flecha">→</span>
+        </button>
+
+        <!-- BOTÓN VIDEOS -->
+        <button class="menu-btn menu-btn-videos" onclick="mostrarSeccion('videos')">
+          <div class="menu-btn-icono">🎬</div>
+          <div class="menu-btn-texto">
+            <span class="menu-btn-titulo">Videos de La Carpa</span>
+            <span class="menu-btn-desc">Mensajes y testimonios</span>
+          </div>
+          <span class="menu-btn-flecha">→</span>
+        </button>
+
+      </div>
+    </div><!-- fin menu-principal -->
+    </div><!-- fin menu-bg-wrap -->
+
+    <div class="whatsapp-wrap">
+      <a href="https://wa.me/59177678070" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" onclick="pausarMusica()">
+        🙏 Si Necesitas Ayuda, Contáctanos
+      </a>
+    </div>
+
+    <footer class="footer">
+      <span>Hecho con ♥ — La Carpa de Jesús © 2026 - BM</span>
+    </footer>
+
+  </main>
+
+  <!-- ============================================================
+       🙏 PANTALLA DE ORACIONES
+  ============================================================ -->
+  <section id="pantalla-oraciones" class="hidden">
+
+    <div class="sub-header">
+      <button class="btn-volver" onclick="volverAlPrincipal()">← Volver</button>
+      <h2>Oraciones</h2>
+      <p>Elige una categoría</p>
+    </div>
+
+    <section class="categorias" aria-label="Categorías de oración">
+
+      <div class="cat-card" onclick="mostrarCategoria('finanzas')" role="button" tabindex="0">
+        <div class="cat-img finanzas">
+          !-- <img src="finanza_logo.jpg" alt="Finanzas"> --
+          <div class="cat-placeholder">
+            <div class="placeholder-icon">💰</div>
+            <span class="placeholder-label">Finanza_banner.jpg</span>
+          </div>
+        </div>
+        <h3>Prosperidad Financiera</h3>
+        <p class="cat-sub">3 oraciones</p>
+      </div>
+
+      <div class="cat-card" onclick="mostrarCategoria('salud')" role="button" tabindex="0">
+        <div class="cat-img salud">
+          !-- <img src="salud.png" alt="Salud"> --
+          <div class="cat-placeholder">
+            <div class="placeholder-icon">🕊️</div>
+            <span class="placeholder-label">salud.png</span>
+          </div>
+        </div>
+        <h3>Salud y Sanación</h3>
+        <p class="cat-sub">4 oraciones</p>
+      </div>
+
+      <div class="cat-card" onclick="mostrarCategoria('familia')" role="button" tabindex="0">
+        <div class="cat-img familia">
+          !-- <img src="Familia_fondo.jpg" alt="Familia"> --
+          <div class="cat-placeholder">
+            <div class="placeholder-icon">🏠</div>
+            <span class="placeholder-label">Familia_banner.jpg</span>
+          </div>
+        </div>
+        <h3>Familia</h3>
+        <p class="cat-sub">3 oraciones</p>
+      </div>
+
+      <div class="cat-card" onclick="mostrarCategoria('paz')" role="button" tabindex="0">
+        <div class="cat-img paz">
+          !-- <img src="meditar.jpg" alt="Mi Espacio de Fe"> --
+          <div class="cat-placeholder">
+            <div class="placeholder-icon">☮️</div>
+            <span class="placeholder-label">fortaleza_1.jpg</span>
+          </div>
+        </div>
+        <h3>Mi Espacio de Fe</h3>
+        <p class="cat-sub">3 oraciones</p>
+      </div>
+
+      <div class="cat-card" onclick="mostrarCategoria('peticion')" role="button" tabindex="0">
+        <div class="cat-img peticion">
+          !-- <img src="petición.jpg" alt="Petición"> --
+          <div class="cat-placeholder">
+            <div class="placeholder-icon">🙏</div>
+            <span class="placeholder-label">Rezo.jpeg</span>
+          </div>
+        </div>
+        <h3>Petición</h3>
+        <p class="cat-sub">3 oraciones</p>
+      </div>
+
+    </section>
+
+  </section>
+
+  <!-- ============================================================
+       📸 PANTALLA DE FOTOS
+  ============================================================ -->
+  <section id="pantalla-fotos" class="hidden">
+
+    <div class="sub-header">
+      <button class="btn-volver" onclick="volverAlPrincipal()">← Volver</button>
+      <h2>Fotos de La Carpa</h2>
+      <p>Toca una foto para verla en grande</p>
+    </div>
+
+    <div class="fotos-grid">
+
+      <!-- FOTO 1 — Cambia foto1.jpg por el nombre de tu archivo -->
+      <div class="foto-slot" onclick="abrirImagen('fondo.jpg')">
+        !-- <img src="fondo.jpg" alt="Foto 1"> --
+        <div class="foto-placeholder"><span class="foto-num">1</span><span class="foto-label">foto1.jpg</span></div>
+      </div>
+
+      <!-- FOTO 2 -->
+      <div class="foto-slot" onclick="abrirImagen('C1.jpg')">
+        !-- <img src="C1.jpg" alt="Foto 2"> --
+        <div class="foto-placeholder"><span class="foto-num">2</span><span class="foto-label">foto2.jpg</span></div>
+      </div>
+
+
+      <!-- FOTO 6 -->
+      <div class="foto-slot" onclick="abrirImagen('C2.jpg')">
+        !-- <img src="C2.jpg" alt="Foto 6"> --
+        <div class="foto-placeholder"><span class="foto-num">6</span><span class="foto-label">foto6.jpg</span></div>
+      </div>
+
+      <!-- FOTO 8 -->
+      <div class="foto-slot" onclick="abrirImagen('C3.jpg')">
+        !-- <img src="C3.jpg" alt="Foto 8"> --
+        <div class="foto-placeholder"><span class="foto-num">8</span><span class="foto-label">foto8.jpg</span></div>
+      </div>
+
+      <!-- FOTO 9 -->
+      <div class="foto-slot" onclick="abrirImagen('C4.jpg')">
+        !-- <img src="C4.jpg" alt="Foto 9"> --
+        <div class="foto-placeholder"><span class="foto-num">9</span><span class="foto-label">foto9.jpg</span></div>
+      </div>
+
+      <!-- FOTO 10 -->
+      <div class="foto-slot" onclick="abrirImagen('C5.jpg')">
+        !-- <img src="C5.jpg" alt="Foto 10"> --
+        <div class="foto-placeholder"><span class="foto-num">10</span><span class="foto-label">foto10.jpg</span></div>
+      </div>
+
+      <!-- FOTO 11 -->
+      <div class="foto-slot" onclick="abrirImagen('C6.jpg')">
+        !-- <img src="C6.jpg" alt="Foto 11"> --
+        <div class="foto-placeholder"><span class="foto-num">11</span><span class="foto-label">foto11.jpg</span></div>
+      </div>
+
+      <!-- FOTO 12 -->
+      <div class="foto-slot" onclick="abrirImagen('C7.jpg')">
+        !-- <img src="C7.jpg" alt="Foto 12"> --
+        <div class="foto-placeholder"><span class="foto-num">12</span><span class="foto-label">foto12.jpg</span></div>
+      </div>
+
+      <!-- FOTO 13 -->
+      <div class="foto-slot" onclick="abrirImagen('C8.jpg')">
+        !-- <img src="C8.jpg" alt="Foto 13"> --
+        <div class="foto-placeholder"><span class="foto-num">13</span><span class="foto-label">foto13.jpg</span></div>
+      </div>
+
+      <!-- FOTO 14 -->
+      <div class="foto-slot" onclick="abrirImagen('C9.jpg')">
+        !-- <img src="C9.jpg" alt="Foto 14"> --
+        <div class="foto-placeholder"><span class="foto-num">14</span><span class="foto-label">foto14.jpg</span></div>
+      </div>
+
+      <!-- FOTO 15 -->
+      <div class="foto-slot" onclick="abrirImagen('C10.jpg')">
+        !-- <img src="C10.jpg" alt="Foto 15"> --
+        <div c
+        lass="foto-placeholder"><span class="foto-num">15</span><span class="foto-label">foto15.jpg</span></div>
+      </div>
+
+          <!-- FOTO 15 -->
+      <div class="foto-slot" onclick="abrirImagen('C11.jpg')">
+        !-- <img src="C11.jpg" alt="Foto 15"> --
+        <div class="foto-placeholder"><span class="foto-num">15</span><span class="foto-label">foto15.jpg</span></div>
+      </div>
+
+          <!-- FOTO 15 -->
+      <div class="foto-slot" onclick="abrirImagen('C12.jpg')">
+        !-- <img src="C12.jpg" alt="Foto 15"> --
+        <div class="foto-placeholder"><span class="foto-num">15</span><span class="foto-label">foto15.jpg</span></div>
+      </div>
+
+           <!-- FOTO 15 -->
+      <div class="foto-slot" onclick="abrirImagen('C13.jpg')">
+        !-- <img src="C13.jpg" alt="Foto 15"> --
+        <div class="foto-placeholder"><span class="foto-num">15</span><span class="foto-label">foto15.jpg</span></div>
+      </div>
+
+            <!-- FOTO 15 -->
+      <div class="foto-slot" onclick="abrirImagen('C14.jpg')">
+        !-- <img src="C14.jpg" alt="Foto 15"> --
+        <div class="foto-placeholder"><span class="foto-num">15</span><span class="foto-label">foto15.jpg</span></div>
+      </div>
+
+    </div>
+
+    <!-- Botón Facebook -->
+    <div class="facebook-wrap">
+      <a href="https://www.facebook.com/share/1BthqxNL7T/" target="_blank" rel="noopener noreferrer"
+         class="btn-facebook" onclick="pausarMusica()">
+        <svg class="fb-icono" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        Si quieres ver más fotos, entra aquí
+      </a>
+    </div>
+
+    <div style="height: 40px;"></div>
+
+  </section>
+
+  <!-- ============================================================
+       🎬 PANTALLA DE VIDEOS
+  ============================================================ -->
+  <section id="pantalla-videos" class="hidden">
+
+    <div class="sub-header">
+      <button class="btn-volver" onclick="volverAlPrincipal()">← Volver</button>
+      <h2>Videos de La Carpa</h2>
+      <p>Mensajes y testimonios de fe</p>
+    </div>
+
+    <div class="videos-grid">
+
+      <!-- VIDEO 1 — Cambia "video1.mp4" por el nombre exacto de tu archivo -->
+      <div class="video-slot" onclick="abrirVideo('V1.mp4')">
+        <video src="V1.mp4" preload="metadata"></video>
+        <div class="video-overlay"><div class="video-overlay-play">▶</div></div>
+      </div>
+
+      <!-- VIDEO 2 -->
+      <div class="video-slot" onclick="abrirVideo('V2.mp4')">
+        <video src="V2.mp4" preload="metadata"></video>
+        <div class="video-overlay"><div class="video-overlay-play">▶</div></div>
+      </div>
+
+      <!-- VIDEO 3 -->
+      <div class="video-slot" onclick="abrirVideo('V3.mp4')">
+        <video src="V3.mp4" preload="metadata"></video>
+        <div class="video-overlay"><div class="video-overlay-play">▶</div></div>
+      </div>
+
+      <!-- VIDEO 4 -->
+      <div class="video-slot" onclick="abrirVideo('V4.mp4')">
+        <video src="V4.mp4" preload="metadata"></video>
+        <div class="video-overlay"><div class="video-overlay-play">▶</div></div>
+      </div>
+      <!-- VIDEO 5 -->
+      <div class="video-slot" onclick="abrirVideo('V5.mp4')">
+        <video src="V5.mp4" preload="metadata"></video>
+        <div class="video-overlay"><div class="video-overlay-play">▶</div></div>
+      </div>
+
+    </div>
+
+    <!-- Botón TT dentro de la pantalla de videos -->
+    <div class="tiktok-wrap">
+    <a href="https://www.tiktok.com/@la.carpa.de.jesus?_r=1&_t=ZS-94LfJTqD5dM"
+     target="_blank" rel="noopener noreferrer"
+     class="btn-tiktok"
+     onclick="pausarMusica()">
+
+      <svg class="tiktok-icono" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M21 8.062a6.771 6.771 0 0 1-4.062-1.312v8.188a6.438 6.438 0 1 1-5.438-6.375v3.438a3 3 0 1 0 1.875 2.813V0h3.563a6.75 6.75 0 0 0 4.062 4.063v4z"/>
+        </svg>
+
+    Si quieres ver más videos, entra aquí
+  </a>
+</div>
+
+<div style="height: 50px;"></div>
+
+  </section>
+
+  <!-- ============================================================
+       📋 PANTALLA DE LISTADO DE ORACIONES (categoría)
+  ============================================================ -->
+  <section id="pantalla-listado" class="hidden">
+    <div class="listado-header">
+      <button class="btn-volver" onclick="volverAOraciones()">← Volver</button>
+      <div class="listado-banner-img" id="listado-banner-img"></div>
+      <h2 id="listado-titulo-cat">Categoría</h2>
+    </div>
+    <div class="oraciones-grid" id="oraciones-grid"></div>
+  </section>
+
+  <!-- 🎬 MODAL DE VIDEO -->
+  <div id="modal-video" class="modal-video hidden" onclick="cerrarVideo()">
+    <div class="modal-video-contenido" onclick="event.stopPropagation()">
+      <button class="modal-video-cerrar" onclick="cerrarVideo()">✕</button>
+      <video id="modal-video-player" controls playsinline></video>
+    </div>
+  </div>
+
+  <!-- 🖼️ VISOR DE IMAGEN -->
+  <div id="modal-imagen" class="modal-imagen hidden" onclick="cerrarImagen()">
+    <button class="modal-flecha modal-flecha-izq" onclick="event.stopPropagation(); navegarFoto(-1)">‹</button>
+    <div class="modal-contenido" onclick="event.stopPropagation()">
+      <button class="modal-cerrar" onclick="cerrarImagen()">✕</button>
+      <img id="modal-img" src="" alt="La Carpa de Jesús">
+    </div>
+    <button class="modal-flecha modal-flecha-der" onclick="event.stopPropagation(); navegarFoto(1)">›</button>
+    <div class="modal-contador" id="modal-contador"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="Función.js"></script>
+</body>
+</html>
